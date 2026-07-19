@@ -12,6 +12,7 @@
     padding:0;
     margin: 0 auto;
     box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
 }
 /* ------------------------------------------------------------------------- */
 
@@ -24,58 +25,251 @@ html {
     --bg-content: #ffffff;
     --bg-content-accent: #ebebeb;
     --border-accent: #808080;
-    --bg-gradient-start: #f1c9e2;
-    --bg-gradient-end: #cf91b5;
     --text-default: #242424;
     --text-accent: #ffffff;
-    --text-accent-pink: #f1c9e2;
-    --accent-color-bg: #f1c9e2;
-    --accent-color-bg-dark: #c087a8;
+    --page-bg: #d4eeff;
+    --text-accent-blue: #3e92ff;
+    --accent-color-bg: #65a8ff;
+    --accent-color-bg-dark: #006efd;
     --links__accent-color: #000000;
     --image-hover: #ffffff;
     --image-wrapper-bg: #ffffff;
 }
 
-body.dark-mode {
-    --bg-content: #242424;
-    --bg-content-accent: #242424;
-    --border-accent: #ffffff;
-    --bg-gradient-start: #808080;
-    --bg-gradient-end: #242424;
-    --text-default: #ffffff;
-    --text-accent: #242424;
-    --text-accent-pink: #f1c9e2;
-    --accent-color-bg: #cf91b5;
-    --accent-color-bg-dark: #f1c9e2;
-    --links__accent-color: #ffffff;
-    --image-hover: #cacaca;
-    --image-wrapper-bg: #cacaca;
+.text--blue {
+    color: var(--accent-color-bg-dark);
+}
+
+.text--light-blue{
+    color: var(--text-accent-pink);
 }
 /* ------------------------------------------------------------------------- */
 
-/* FONTS & CONFIG */
-.quantico-regular {
-  font-family: "Quantico", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+/* GENERAL */
+a {
+    text-decoration: none;
+    position: relative;
 }
 
-.quantico-bold {
-  font-family: "Quantico", sans-serif;
-  font-weight: 700;
-  font-style: normal;
+.link__hover-effect:after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    background: var(--links__accent-color);
+    width: 0;
+    bottom: 2px;
+    right: 0;
+    transition: all 0.3s ease;
 }
 
-.quantico-regular-italic {
-  font-family: "Quantico", sans-serif;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.quantico-bold-italic {
-  font-family: "Quantico", sans-serif;
-  font-weight: 700;
-  font-style: italic;
+.link__hover-effect:hover:after {
+    width: 100%;
+    left: 0;
 }
 /* ------------------------------------------------------------------------- */
 
+/* NAV STYLES */
+nav {
+    height: 80px;
+    display: flex;
+    border-bottom: 2px solid var(--border-accent);
+}
+
+img {
+    width: 100%;
+}
+
+.nav__container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.logo {
+    transform: scale(2);
+    transition: all 0.3s ease;
+}
+
+.logo__figure {
+    text-decoration: none;
+    color: var(--links__accent-color);
+}
+
+.logo__text {
+    padding-left: 10px;
+    font-weight: bold;
+    font-size: large;
+}
+
+ul {
+    display: flex;
+}
+
+li {
+    list-style-type: none;
+}
+
+.nav__links {
+    display: flex;
+    vertical-align: middle;
+    align-items: center;
+}
+
+.nav__link {
+    margin-left: 16px;
+    text-decoration: none;
+    font-size: 20px;
+    color: var(--links__accent-color);
+    font-weight: bold;
+    padding: 8px;
+}
+
+.nav__link--primary {
+    display: inline-block;
+    padding: 6px 6px;
+    border: 2px solid var(--accent-color-bg-dark);
+    border-radius: 6px;
+    background-color: var(--accent-color-bg);
+    color: var(--text-accent);
+    transition: 0.3s ease;
+}
+
+.nav__link--primary:hover {
+    transform: scale(1.15);
+    border-radius: 12px;
+    box-shadow: 0 4px 8px var(--accent-color-bg-dark);
+    cursor: pointer;
+}
+
+.nav__link--primary:active {
+    transform: scale(1.1);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px var(--text-accent-blue);
+    background-color: var(--text-accent-blue);
+    cursor: pointer;
+}
+
+.logo__figure:hover .logo {
+    filter: drop-shadow(0 3px 3px var(--accent-color-bg-dark));
+    transform: translateX(-10px) scale(2.5);
+}
+/* ------------------------------------------------------------------------- */
+
+/* HEADER */
+#landing {
+    background-color: var(--page-bg);
+}
+
+header {
+    height: calc(100vh - 80px);
+}
+
+.header__container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+h1 {
+    font-size: 56px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.book__wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.book__img {
+    transform: scale(0.9);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.book__img:hover {
+    transform: scale(1.0);
+    filter: drop-shadow(0 14px 18px var(--accent-color-bg-dark));
+}
+
+.book__img:active {
+    transform: scale(0.95);
+    filter: drop-shadow(0 10px 12px var(--accent-color-bg));
+}
+
+.sparkles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    color: var(--accent-color-bg-dark);
+    opacity: 0;
+    transition: transform 0.3s ease;
+}
+
+.sparkle--1 { top: 10%;  left: 15%; font-size: 18px; }
+.sparkle--2 { top: 20%;  right: 10%; font-size: 14px; }
+.sparkle--3 { bottom: 25%; left: 8%;  font-size: 12px; }
+.sparkle--4 { bottom: 15%; right: 18%; font-size: 20px; }
+
+.book__wrapper:hover .sparkle {
+    filter: drop-shadow(0 6px 8px var(--accent-color-bg-dark));
+    opacity: 1;
+    animation: sparkle-bounce 1.2s ease-in-out infinite;
+}
+
+.book__wrapper:hover .sparkle--1 { animation-delay: 0s; }
+.book__wrapper:hover .sparkle--2 { animation-delay: 0.2s; }
+.book__wrapper:hover .sparkle--3 { animation-delay: 0.4s; }
+.book__wrapper:hover .sparkle--4 { animation-delay: 0.6s; }
+
+@keyframes sparkle-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.btn {
+    font-size: 16px;
+    font-weight: bold;
+    background-color: var(--accent-color-bg);
+    color: var(--text-accent);
+    border: 2px solid var(--accent-color-bg-dark);
+    padding: 6px 6px;
+    margin: 0 auto;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.15);
+    border-radius: 12px;
+    box-shadow: 0 8px 12px var(--accent-color-bg-dark);
+    cursor: pointer;
+}
+
+.btn:active {
+    transform: scale(1.1);
+    border-radius: 10px;
+    background-color: var(--text-accent-blue);
+    box-shadow: 0 6px 8px var(--accent-color-bg);
+    cursor: pointer;
+}
