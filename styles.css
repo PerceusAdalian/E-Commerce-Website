@@ -392,7 +392,7 @@ p {
 #highlights:after,
 #recent:before,
 #recent:after {
-    background: url('./resources/wave.svg');
+    background: url('./assets/wave.svg');
     content: "";
     position: absolute;
     left: 0;
@@ -555,6 +555,21 @@ p {
     color: var(--accent-color-bg-dark);
 }
 
+.books__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    vertical-align: middle;
+}
+
+.books__sorter {
+    margin-bottom: 24px;
+    padding: 8px 48px 8px 48px;
+    background-color: var(--bg-content);
+    border: 2px solid var(--accent-color-bg-dark);
+    border-radius: 32px;
+}
+
 /* EXPLORE */
 #explore {
     padding-left: 8vw;
@@ -621,7 +636,30 @@ p {
     transform: translateY(32px);
 }
 
+.books__loading--spinner {
+    display: none !important;
+}
+
+.books__loading .books__loading--spinner {
+    display: block !important;
+}
+
+.fa-spinner {
+    font-size: 48px;
+    color: var(--accent-color-bg-dark);
+    animation: rotate 1s linear infinite;
+}
+
 /* ANIMATIONS */
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 @keyframes fade-up {
     0% {
         opacity: 0;
